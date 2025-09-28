@@ -1,4 +1,18 @@
-# TimeTracker Pro - Complete Chrome Extension Project
+# CHROME-EXTENSION-FOR-TIME-TRACKING-AND-PRODUCTIVITY-ANALYTICS
+
+COMPANY : CODTECH IT SOLUTIONS
+
+NAME : MRINAL KASYAP
+
+INTERN ID : CT04DY2139
+
+DOMAIN : FULL STACK DEVELOPMENT
+
+DURATION : 4 WEEKS
+
+MENTOR : NEELA SANTOSH
+
+## Time Tracker Pro
 
 A comprehensive time tracking Chrome extension with productivity analytics dashboard.
 
@@ -147,3 +161,4 @@ TimeTracker-Pro-COMPLETE/
 **TimeTracker Pro** - Your productivity tracking companion! 🚀
 
 ## Screenshots
+
