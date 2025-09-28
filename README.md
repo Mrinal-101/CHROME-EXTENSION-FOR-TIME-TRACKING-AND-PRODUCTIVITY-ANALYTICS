@@ -162,3 +162,6 @@ TimeTracker-Pro-COMPLETE/
 
 ## Screenshots
 
+<img width="1919" height="866" alt="Image" src="https://github.com/user-attachments/assets/baf67de8-651e-443a-a3de-8825e7e7510b" />
+<img width="1919" height="867" alt="Image" src="https://github.com/user-attachments/assets/601eced0-b839-43f3-9fdb-f1c56fe046eb" />
+<img width="1919" height="870" alt="Image" src="https://github.com/user-attachments/assets/cbf7ea9d-561c-4f05-a197-8cbe56300fff" />
