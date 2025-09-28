@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      width: 320px;
+      padding: 16px;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f5f7fa;
+      margin: 0;
+    }
+    .header {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      padding: 12px 16px;
+      border-radius: 8px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .header h2 {
+      margin: 0;
+      font-size: 16px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .stat {
+      background: white;
+      padding: 12px 8px;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .stat-value {
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+    .stat-label {
+      font-size: 10px;
+      color: #666;
+    }
+    .productive { color: #4CAF50; }
+    .unproductive { color: #f44336; }
+    .neutral { color: #FF9800; }
+    .current-site {
+      background: white;
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .site-name {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .site-time {
+      font-size: 12px;
+      color: #666;
+    }
+    .category-badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 10px;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+    .category-productive {
+      background: #d4edda;
+      color: #155724;
+    }
+    .category-unproductive {
+      background: #f8d7da;
+      color: #721c24;
+    }
+    .category-neutral {
+      background: #fff3cd;
+      color: #856404;
+    }
+    .btn {
+      width: 100%;
+      padding: 10px;
+      background: #667eea;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .btn:hover {
+      background: #5a6fd8;
+    }
+    .toggle {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+    .switch {
+      position: relative;
+      width: 40px;
+      height: 20px;
+      background: #ccc;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    .switch.active {
+      background: #4CAF50;
+    }
+    .switch::after {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: white;
+      top: 2px;
+      left: 2px;
+      transition: transform 0.2s;
+    }
+    .switch.active::after {
+      transform: translateX(20px);
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h2>TimeTracker Pro</h2>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-value productive" id="productiveTime">0m</div>
+      <div class="stat-label">Productive</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value unproductive" id="unproductiveTime">0m</div>
+      <div class="stat-label">Unproductive</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value neutral" id="neutralTime">0m</div>
+      <div class="stat-label">Neutral</div>
+    </div>
+  </div>
+
+  <div class="current-site">
+    <div class="site-name" id="currentSite">Loading...</div>
+    <div class="site-time" id="currentTime">0 minutes today</div>
+    <span class="category-badge category-neutral" id="currentCategory">neutral</span>
+  </div>
+
+  <div class="toggle">
+    <span>Tracking</span>
+    <div class="switch active" id="trackingToggle"></div>
+  </div>
+
+  <button class="btn" id="openDashboard">View Dashboard</button>
+
+  <script src="popup.js"></script>
+</body>
+</html>

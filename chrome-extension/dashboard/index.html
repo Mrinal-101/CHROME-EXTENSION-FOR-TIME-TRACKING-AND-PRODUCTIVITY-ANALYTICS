@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TimeTracker Pro - Productivity Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>TimeTracker Pro</h1>
+                    <span class="version">v1.0.0</span>
+                </div>
+                <nav class="navigation">
+                    <button class="nav-btn active" data-section="dashboard">Dashboard</button>
+                    <button class="nav-btn" data-section="reports">Reports</button>
+                    <button class="nav-btn" data-section="settings">Settings</button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                <!-- Summary Cards -->
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <div class="card-icon productive"></div>
+                        <div class="card-content">
+                            <h3>Total Time</h3>
+                            <p class="metric" id="totalTime">0h</p>
+                            <span class="change positive" id="totalTimeChange">Today's usage</span>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="card-icon score"></div>
+                        <div class="card-content">
+                            <h3>Productivity Score</h3>
+                            <p class="metric" id="productivityScore">0%</p>
+                            <span class="change neutral" id="productivityChange">Based on categories</span>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="card-icon websites"></div>
+                        <div class="card-content">
+                            <h3>Active Websites</h3>
+                            <p class="metric" id="activeWebsites">0 sites</p>
+                            <span class="change neutral" id="sitesChange">Tracked today</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <h3>Weekly Time Distribution</h3>
+                        <canvas id="weeklyChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Category Breakdown</h3>
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Website Activity Table -->
+                <div class="table-container">
+                    <h3>Website Activity</h3>
+                    <table id="websiteTable">
+                        <thead>
+                            <tr>
+                                <th>Website</th>
+                                <th>Time Spent</th>
+                                <th>Category</th>
+                                <th>Visits</th>
+                                <th>Percentage</th>
+                            </tr>
+                        </thead>
+                        <tbody id="websiteTableBody">
+                            <tr>
+                                <td colspan="5" style="text-align: center; padding: 20px; color: #666;">
+                                    Loading website activity data...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Reports Section -->
+            <section id="reports" class="section">
+                <div class="reports-header">
+                    <h2>Productivity Reports</h2>
+                    <button class="btn btn-primary" id="generateReport">Generate Report</button>
+                </div>
+
+                <div class="report-card">
+                    <h3>Weekly Productivity Trends</h3>
+                    <canvas id="trendsChart"></canvas>
+                </div>
+
+                <div class="insights-grid">
+                    <div class="insight-card">
+                        <h4>Top Productive Sites</h4>
+                        <ul id="productiveSites">
+                            <li>Loading productive sites...</li>
+                        </ul>
+                    </div>
+                    <div class="insight-card">
+                        <h4>Time Wasters</h4>
+                        <ul id="unproductiveSites">
+                            <li>Loading unproductive sites...</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings" class="section">
+                <div class="settings-header">
+                    <h2>Settings</h2>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="setting-card">
+                        <h3>Tracking Preferences</h3>
+                        <div class="setting-item">
+                            <label>Enable Tracking</label>
+                            <input type="checkbox" id="trackingEnabled" checked>
+                        </div>
+                        <div class="setting-item">
+                            <label>Idle Time (minutes)</label>
+                            <input type="number" id="idleTime" value="1" min="1" max="60">
+                        </div>
+                        <div class="setting-item">
+                            <label>Data Auto-Refresh</label>
+                            <input type="checkbox" id="autoRefresh" checked>
+                        </div>
+                    </div>
+
+                    <div class="setting-card">
+                        <h3>Website Categories</h3>
+                        <div class="category-info">
+                            <p><strong>Productive:</strong> GitHub, Stack Overflow, Documentation, LinkedIn, Development Tools</p>
+                            <p><strong>Unproductive:</strong> Social Media, Entertainment, Gaming, Shopping</p>
+                            <p><strong>Neutral:</strong> News, General Browsing, Search Engines</p>
+                        </div>
+                    </div>
+
+                    <div class="setting-card">
+                        <h3>Data Management</h3>
+                        <div class="setting-actions">
+                            <button class="btn btn-secondary" id="exportData">Export Data</button>
+                            <button class="btn btn-secondary" id="clearData">Clear All Data</button>
+                            <button class="btn btn-secondary" id="resetSettings">Reset Settings</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
